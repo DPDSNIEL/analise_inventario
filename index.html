@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparador de Inventário | SAP x WMS</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script defer src="utils.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="excelService.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="page hero-content">
+      <p class="eyebrow">Análise de inventário</p>
+      <h1>Comparador SAP x WMS</h1>
+      <p class="hero-description">Identifique entradas e saídas necessárias no SAP a partir do inventário contado no WMS.</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <ol class="steps" aria-label="Etapas da comparação">
+      <li class="step is-active" id="etapa-importar"><span>1</span> Importar arquivos</li>
+      <li class="step" id="etapa-comparar"><span>2</span> Comparar saldos</li>
+      <li class="step" id="etapa-exportar"><span>3</span> Exportar resultado</li>
+    </ol>
+
+    <section class="panel" aria-labelledby="titulo-importacao">
+      <div class="panel-heading">
+        <h2 id="titulo-importacao">Selecione as planilhas</h2>
+        <p>Use arquivos Excel com uma linha por produto e lote. Registros repetidos serão somados automaticamente.</p>
+      </div>
+
+      <form id="form-comparacao" novalidate>
+        <div class="upload-grid">
+          <label class="upload-card" id="card-sap" for="inputSAP">
+            <span class="upload-title">Arquivo SAP</span>
+            <span class="upload-description">Saldo registrado no sistema</span>
+            <input class="file-input" type="file" id="inputSAP" accept=".xlsx,.xls" aria-describedby="sap-formato sap-arquivo">
+            <span class="hint" id="sap-formato">Colunas: Código, Lote, Quantidade</span>
+            <span class="file-status" id="sap-arquivo">Nenhum arquivo selecionado</span>
+          </label>
+
+          <label class="upload-card" id="card-wms" for="inputWMS">
+            <span class="upload-title">Arquivo WMS</span>
+            <span class="upload-description">Quantidade contada no inventário</span>
+            <input class="file-input" type="file" id="inputWMS" accept=".xlsx,.xls" aria-describedby="wms-formato wms-arquivo">
+            <span class="hint" id="wms-formato">Colunas: Código do Produto, Lote Indústria, Qtde. Inventário</span>
+            <span class="file-status" id="wms-arquivo">Nenhum arquivo selecionado</span>
+          </label>
+        </div>
+
+        <aside class="requirements" aria-label="Orientação de importação">
+          <strong>Antes de comparar</strong>
+          <p>Código e lote identificam cada posição. Linhas sem esses dados ou com quantidade inválida precisam ser corrigidas no arquivo.</p>
+        </aside>
+
+        <div class="button-group">
+          <button class="button-primary" id="btn-processar" type="submit" disabled>Comparar inventário</button>
+          <button class="button-secondary" id="btn-baixar" type="button" disabled>Baixar relatório Excel</button>
+        </div>
+
+        <p class="status is-info" id="status" role="status" aria-live="polite">Selecione os arquivos SAP e WMS para iniciar.</p>
+      </form>
+    </section>
+
+    <section class="results" id="resultado" aria-label="Resultado da comparação" aria-live="polite" hidden></section>
+  </main>
+
+</body>
+</html>
